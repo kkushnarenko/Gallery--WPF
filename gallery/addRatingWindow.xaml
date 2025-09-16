@@ -1,0 +1,50 @@
+﻿<Window x:Class="gallery.addRatingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:gallery"
+        mc:Ignorable="d"
+        Title="addRatingWindow" Height="145" Width="291">
+    <Window.Resources>
+        <Style x:Key="Button" TargetType="Button">
+            <Setter Property="Background" Value="#FFEB8830"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                      CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Window.Background>
+        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="#A0522D" Offset="1"/>
+            <GradientStop Color="#CD853F" Offset="0"/>
+            <GradientStop Color="#D2691E" Offset="0.507"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Grid Margin="0,0,0,1" HorizontalAlignment="Center" Width="291">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Rectangle HorizontalAlignment="Center" Height="110" Stroke="Black" VerticalAlignment="Top" Width="280" Fill="#FFF6F2F2" RenderTransformOrigin="0.659,0.405" Margin="0,8,0,0" StrokeThickness="0" RadiusY="8" RadiusX="8"/>
+
+        <Button x:Name="btn_1Rating" Content="1" HorizontalAlignment="Left" Margin="10,16,0,0" VerticalAlignment="Top" Height="39" Width="45" Style="{StaticResource Button}" Click="btn_1Rating_Click"/>
+        <Button x:Name="btn_2Rating" Content="2" HorizontalAlignment="Left" Margin="65,16,0,0" VerticalAlignment="Top" Height="39" Width="45" Style="{StaticResource Button}" Click="btn_2Rating_Click"/>
+        <Button x:Name="btn_3Rating" Content="3" HorizontalAlignment="Left" Margin="120,16,0,0" VerticalAlignment="Top" Height="39" Width="45" Style="{StaticResource Button}" Click="btn_3Rating_Click"/>
+        <Button x:Name="btn_4Rating" Content="4" HorizontalAlignment="Left" Margin="177,16,0,0" VerticalAlignment="Top" Height="39" Width="45" Style="{StaticResource Button}" Click="btn_4Rating_Click"/>
+        <Button x:Name="btn_5Rating" Content="5" HorizontalAlignment="Left" Margin="232,16,0,0" VerticalAlignment="Top" Height="39" Width="45" Style="{StaticResource Button}" Click="btn_5Rating_Click"/>
+        <Button x:Name="done_btn" Content="Готово" HorizontalAlignment="Left" Margin="108,77,0,0" VerticalAlignment="Top" Height="24" Width="70" Style="{StaticResource Button}" Click="done_btn_Click"/>
+
+    </Grid>
+</Window>

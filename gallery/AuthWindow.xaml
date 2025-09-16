@@ -1,0 +1,94 @@
+﻿<Window x:Class="gallery.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:gallery"
+        mc:Ignorable="d"
+        Title="AuthWindow" Height="405" Width="410">
+    <Window.Resources>
+        <Style x:Key="Button" TargetType="Button">
+            <Setter Property="Background" Value="#FFEB8830"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                          CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#A0522D" Offset="1"/>
+                <GradientStop Color="#CD853F" Offset="0"/>
+                <GradientStop Color="#D2691E" Offset="0.507"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Rectangle HorizontalAlignment="Center" Height="364" Stroke="Black" VerticalAlignment="Center" Width="380" Fill="#FFF6F2F2" StrokeThickness="0" RadiusY="8" RadiusX="8"/>
+
+        <TextBox x:Name="passwordTextField" HorizontalAlignment="Center" Margin="0,148,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="358" Height="20">
+            <TextBox.Resources>
+                <Style TargetType="TextBox">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TextBox">
+                                <Border CornerRadius="10" BorderThickness="1" BorderBrush="Gray" Background="{TemplateBinding Background}">
+                                    <ScrollViewer x:Name="PART_ContentHost" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TextBox.Resources>
+        </TextBox>
+
+        <Label Content="Вход" HorizontalAlignment="Center" Margin="0,22,0,0" VerticalAlignment="Top" Width="63" FontSize="18" FontWeight="Bold"/>
+        <TextBox x:Name="loginField" HorizontalAlignment="Center" Margin="0,78,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="358" Height="20">
+            <TextBox.Resources>
+                <Style TargetType="TextBox">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TextBox">
+                                <Border CornerRadius="10" BorderThickness="1" BorderBrush="Gray" Background="{TemplateBinding Background}">
+                                    <ScrollViewer x:Name="PART_ContentHost" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TextBox.Resources>
+        </TextBox>
+        <Label Content="Логин" HorizontalAlignment="Left" Margin="20,46,0,0" VerticalAlignment="Top" Height="26" Width="44"/>
+        <Label Content="Пароль" HorizontalAlignment="Left" Margin="22,118,0,0" VerticalAlignment="Top" Height="26" Width="58"/>
+        <CheckBox x:Name="showPassword" Content="Показать пароль" HorizontalAlignment="Left" Margin="256,175,0,0" VerticalAlignment="Top" Checked="showPassword_Checked" Unchecked="showPassword_Unchecked"/>
+        <PasswordBox x:Name="PasswordBoxField" HorizontalAlignment="Center" Margin="0,148,0,0" VerticalAlignment="Top" Width="358" Height="20" GotFocus="PasswordField_GotFocus">
+            <PasswordBox.Resources>
+                <Style TargetType="PasswordBox">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="PasswordBox">
+                                <Border CornerRadius="10" BorderThickness="1" BorderBrush="Gray" Background="{TemplateBinding Background}">
+                                    <ScrollViewer x:Name="PART_ContentHost" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </PasswordBox.Resources>
+        </PasswordBox>
+        <Button x:Name="Auth_btn" Content="Войти" HorizontalAlignment="Left" Margin="152,324,0,0" VerticalAlignment="Top" Width="92" Height="32" Style="{StaticResource Button}" Click="auth_btn_Click"/>
+        <TextBlock x:Name="ErrorAuthBlock" HorizontalAlignment="Left" Margin="22,235,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="359" Foreground="Red"/>
+        <Button x:Name="btn_toMainWin" Content="Назад" HorizontalAlignment="Left" Margin="22,22,0,0" VerticalAlignment="Top" Width="84" Style="{StaticResource Button}" Click="btn_toMainWin_Click"/>
+
+    </Grid>
+</Window>

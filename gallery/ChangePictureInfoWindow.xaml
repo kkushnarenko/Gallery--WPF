@@ -1,0 +1,104 @@
+﻿<Window x:Class="gallery.ChangePictureInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:gallery"
+        mc:Ignorable="d"
+        Title="ChangePictureInfoWindow" Height="523" Width="428">
+
+    <Window.Resources>
+        <Style x:Key="Button" TargetType="Button">
+            <Setter Property="Background" Value="#FFEB8830"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                      CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="0,0,0,-34">
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#A0522D" Offset="1"/>
+                <GradientStop Color="#CD853F" Offset="0"/>
+                <GradientStop Color="#D2691E" Offset="0.507"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Rectangle HorizontalAlignment="Left" Height="509" Margin="17,10,0,0" Stroke="Black" VerticalAlignment="Top" Width="401" Fill="#FFF6F2F2" StrokeThickness="0" RadiusX="8" RadiusY="8"/>
+        <Button x:Name="btn_filepath_image" Content="обзор" HorizontalAlignment="Left" Margin="36,58,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.56,0.323" Height="23" Width="64" Style="{StaticResource Button}" Click="btn_filepath_image_Click"/>
+        <TextBox x:Name="namePic" HorizontalAlignment="Left" Margin="32,198,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="371" Height="17">
+            <TextBox.Resources>
+                <Style TargetType="TextBox">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TextBox">
+                                <Border CornerRadius="10" BorderThickness="1" BorderBrush="Gray" Background="{TemplateBinding Background}">
+                                    <ScrollViewer x:Name="PART_ContentHost" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TextBox.Resources>
+        </TextBox>
+        <Label x:Name="namePicLabel" Content="Название картины" HorizontalAlignment="Left" Margin="31,167,0,0" VerticalAlignment="Top" Width="133"/>
+        <TextBox x:Name="authorPic" HorizontalAlignment="Left" Margin="32,276,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="371" Height="17">
+            <TextBox.Resources>
+                <Style TargetType="TextBox">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TextBox">
+                                <Border CornerRadius="10" BorderThickness="1" BorderBrush="Gray" Background="{TemplateBinding Background}">
+                                    <ScrollViewer x:Name="PART_ContentHost" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TextBox.Resources>
+        </TextBox>
+        <Label x:Name="authorPicLabel" Content="Автор картины" HorizontalAlignment="Left" Margin="32,245,0,0" VerticalAlignment="Top" Width="133"/>
+        <TextBox x:Name="descriptionPic" HorizontalAlignment="Left" Margin="32,358,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="371" Height="52">
+            <TextBox.Resources>
+                <Style TargetType="TextBox">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TextBox">
+                                <Border CornerRadius="10" BorderThickness="1" BorderBrush="Gray" Background="{TemplateBinding Background}">
+                                    <ScrollViewer x:Name="PART_ContentHost" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TextBox.Resources>
+        </TextBox>
+        <Label x:Name="descriptionLabel" Content="Описание картины" HorizontalAlignment="Left" Margin="32,327,0,0" VerticalAlignment="Top" Width="133"/>
+        <Button x:Name="addDone_btn" Content="Готово" HorizontalAlignment="Left" Margin="189,448,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Height="33" Width="72" Style="{StaticResource Button}" Click="addDone_btn_Click">
+            <Button.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="0.776"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Button.RenderTransform>
+        </Button>
+        <Border Background="White" CornerRadius="10" BorderBrush="Gray" BorderThickness="1" Margin="0,93,0,0" Width="364" Height="52" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <TextBlock x:Name="filepath_label1" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" Height="42" Width="344" Background="White" Foreground="Black" Margin="0,5,0,0"/>
+        </Border>
+        <Button x:Name="Back_btn" Content="Назад" HorizontalAlignment="Left" Margin="329,25,0,0" VerticalAlignment="Top" Width="74" Height="28" Style="{StaticResource Button}" Click="Back_btn_Click"/>
+        <Label x:Name="descriptionLabel_Копировать" Content="Выбор изображения" HorizontalAlignment="Left" Margin="32,27,0,0" VerticalAlignment="Top" Width="133"/>
+    </Grid>
+</Window>
